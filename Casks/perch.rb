@@ -13,8 +13,11 @@ cask "perch" do
   app "perch.app"
 
   # Ad-hoc signed, not notarized: Gatekeeper would refuse the quarantined app.
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/perch.app"]
+  preflight_steps do
+    run "/usr/bin/xattr",
+        args:           ["-dr", "com.apple.quarantine", "perch.app"],
+        chdir:          ".",
+        writable_paths: ["perch.app"]
   end
 
   uninstall quit:       "io.github.dec0iiyy.perch",
